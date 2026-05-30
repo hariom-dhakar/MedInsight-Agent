@@ -82,7 +82,7 @@ MedInsight features a complete custom redesign in a premium, modern, dark enterp
 * **Parallelized Metrics Evaluation:** Auditing tasks are fired concurrently using `asyncio.gather()`. This optimization reduces LLM-as-a-Judge inspection cycles by **~50%** (reducing latency from 8–14 seconds down to 3–6 seconds).
 * **Non-Blocking Asynchronous I/O:** Every database transaction uses SQLAlchemy’s async session. ChromaDB vector space searches are dispatched using `asyncio.to_thread()`, keeping FastAPI's main event loop free.
 * **Deterministic LRU Caching:** Redundant queries are intercepted at the service layer by an exact-match `OrderedDict` LRU Cache (max size 256), yielding cached query responses in **<10ms** and bypassing the agent graph.
-* **SQLite Relational Persistence:** Fully structured relational storage (SQLite via `aiosqlite`) tracks user profiles, query histories, raw LLM citations, and per-node execution execution logs (`AgentExecution`).
+* **SQLite Relational Persistence:** Fully structured relational storage (SQLite via `aiosqlite`) tracks user profiles, query histories, raw LLM citations, and per-node execution logs (`AgentExecution`).
 
 ---
 
