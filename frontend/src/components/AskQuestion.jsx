@@ -6,7 +6,7 @@ import {
   ShieldCheck, Brain, Eye, Sparkles, RotateCcw, X
 } from 'lucide-react';
 
-/* ── Markdown Renderer ─────────────────────────────────────── */
+/* Markdown parser component */
 function MarkdownRenderer({ text }) {
   if (!text) return null;
 
@@ -88,7 +88,7 @@ function MarkdownRenderer({ text }) {
   return <div>{elements}</div>;
 }
 
-/* ── Pipeline Steps Config ──────────────────────────────────── */
+/* Steps defined in the RAG execution pipeline */
 const PIPELINE_STEPS = [
   { id: 'analyze', label: 'Analyzing Query', icon: Search },
   { id: 'retrieve', label: 'Retrieving Literature', icon: Layers },
@@ -98,7 +98,7 @@ const PIPELINE_STEPS = [
   { id: 'reflect', label: 'Final Assessment', icon: Brain },
 ];
 
-/* ── Main Component ─────────────────────────────────────────── */
+/* AskQuestion query page component */
 export default function AskQuestion() {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
@@ -208,7 +208,7 @@ export default function AskQuestion() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', height: 'calc(100vh - 100px)' }}>
 
-      {/* ── History Sidebar ────────────────────────────────── */}
+      {/* Sidebar displaying recent queries */}
       <div className="saas-card" style={{ display: 'flex', flexDirection: 'column', gap: '16px', overflowY: 'auto' }}>
         <h3 style={{ fontSize: '0.9rem', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)' }}>
           <Clock size={15} style={{ color: 'var(--accent-cyan)' }} />
@@ -235,7 +235,7 @@ export default function AskQuestion() {
         </div>
       </div>
 
-      {/* ── Main Panel ─────────────────────────────────────── */}
+      {/* Search box and results wrapper */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', height: '100%', overflowY: 'auto', paddingRight: '4px' }}>
 
         {/* Search Bar */}
@@ -294,11 +294,11 @@ export default function AskQuestion() {
           </div>
         )}
 
-        {/* ── Results Panel ──────────────────────────────── */}
+        {/* Detailed analysis and output report */}
         {result && !loading && (
           <div ref={resultRef} className="animate-fade-in-up" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
 
-            {/* Top Metrics Strip */}
+            {/* Top metrics strip */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '12px' }}>
               {metricItems.map(m => (
                 <div key={m.label} className="saas-card-flat" style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
