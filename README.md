@@ -29,7 +29,7 @@ graph TD
     D --> E[Critic Node: Extract Claims]
     E --> F[Evaluate Node: Parallel Evaluator]
     
-    subgraph Concurrent Auditing (asyncio.gather)
+    subgraph "Concurrent Auditing (asyncio.gather)"
     F --> F1(Groundedness Evaluator)
     F --> F2(Faithfulness Evaluator)
     F --> F3(Hallucination Evaluator)
