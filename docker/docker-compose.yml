@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile
+    container_name: medinsight-backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////backend/data/medinsight.db
+      - SYNC_DATABASE_URL=sqlite:////backend/data/medinsight.db
+      - CHROMA_DB_PATH=/backend/chroma_db
+      - LLM_PROVIDER=gemini
+    volumes:
+      - chromadata:/backend/chroma_db
+      - dbdata:/backend/data
+
+volumes:
+  chromadata:
+    driver: local
+  dbdata:
+    driver: local
